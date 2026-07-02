@@ -37,7 +37,7 @@
       display: grid;
       grid-template-rows: auto minmax(0, 1fr) auto;
       width: min(980px, 100%);
-      height: min(760px, 100%);
+      height: min(950px, 100%);
       background: rgba(255, 255, 255, 0.94);
       border: 2px solid rgba(23, 32, 51, 0.08);
       border-radius: 18px;
@@ -80,12 +80,12 @@
       display: grid;
       grid-template-rows: auto minmax(0, 1fr);
       min-height: 0;
-      margin: 16px 22px 10px;
+      margin: 5px 18px -12px;
       border: 1px solid #dce6ef;
       border-radius: 14px;
       overflow: hidden;
       background: #fbfdff;
-    }
+    }   
 
     .example-header {
       display: flex;
@@ -153,6 +153,24 @@
     code {
       font-family: Consolas, "Courier New", monospace;
       white-space: pre;
+    }
+
+    .code-line {
+      display: grid;
+      grid-template-columns: 42px 1fr;
+      min-height: 24px;
+    }
+
+    .line-number {
+      padding-right: 14px;
+      color: #858585;
+      text-align: right;
+      user-select: none;
+    }
+
+    .line-code {
+      padding-left: 14px;
+      border-left: 1px solid rgba(255, 255, 255, 0.12);
     }
 
     .keyword {
@@ -365,7 +383,12 @@ while True:
     }
 
     function highlightCode(code) {
-      return code.split("\n").map(highlightLine).join("\n");
+      return code.split("\n").map(function (line, index) {
+        return '<span class="code-line">' +
+          '<span class="line-number">' + (index + 1) + '</span>' +
+          '<span class="line-code">' + highlightLine(line) + '</span>' +
+          '</span>';
+      }).join("");
     }
 
     function showStatus(message) {
